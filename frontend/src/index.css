@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 220 43% 97%;
+    --background: 228 100% 98%;
     --foreground: 220 38% 15%;
     --card: 0 0% 100%;
     --border: 217 28% 90%;
@@ -13,7 +13,10 @@
   }
   * { @apply border-border; }
   html { scroll-behavior: smooth; }
-  body { @apply bg-background font-sans text-sm text-ink antialiased; }
+  body {
+    @apply bg-background font-sans text-sm text-ink antialiased;
+    background-color: #F4F6FF;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

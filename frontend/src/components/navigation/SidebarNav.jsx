@@ -12,9 +12,11 @@ export default function SidebarNav({ items, dark, onNavigate }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+              'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200',
               dark
-                ? isActive ? 'bg-brand text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                ? isActive
+                  ? 'bg-[#2563EB] text-white shadow-sm'
+                  : 'text-white/80 hover:translate-x-0.5 hover:bg-white/10 hover:text-white'
                 : isActive ? 'bg-brand/10 text-brand-dark' : 'text-muted-foreground hover:bg-muted hover:text-ink',
             )
           }

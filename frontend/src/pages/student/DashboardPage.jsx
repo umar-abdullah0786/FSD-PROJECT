@@ -40,11 +40,11 @@ export default function DashboardPage() {
         <Button asChild><Link to="/student/submit"><PlusCircle /> Submit complaint</Link></Button>
       </PageHeader>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {metrics.map(([label, value, Icon, color, status], index) => (
           <motion.div key={label} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
             <Link to={`/student/complaints${status ? `?status=${encodeURIComponent(status)}` : ''}`}>
-              <Card className="p-4 transition-shadow hover:shadow-pop">
+              <Card className="rounded-xl border-white/80 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pop">
                 <div className="flex items-center justify-between text-muted-foreground">{label}<Icon className={`size-4 ${color}`} /></div>
                 <p className="mt-2 text-3xl font-bold tabular-nums">{value}</p>
               </Card>

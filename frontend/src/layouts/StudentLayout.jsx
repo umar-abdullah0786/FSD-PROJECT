@@ -21,18 +21,27 @@ const ITEMS = [
 export default function StudentLayout() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const brand = <div className="flex h-14 items-center border-b px-5"><Logo to="/student" /></div>;
+  const brand = (
+    <div className="flex h-14 items-center border-b border-white/10 px-5">
+      <Logo to="/student" className="text-white" />
+    </div>
+  );
 
   return (
     <div className="min-h-screen lg:pl-60">
-      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-white/10 bg-gradient-to-b from-[#102B63] to-[#071D49] lg:flex">
         {brand}
-        <SidebarNav items={ITEMS} />
-        <p className="border-t px-5 py-3 text-xs text-muted-foreground">Student portal</p>
+        <SidebarNav items={ITEMS} dark />
+        <p className="border-t border-white/10 px-5 py-3 text-xs text-white/70">Student portal</p>
       </aside>
-      <Sheet open={open} onOpenChange={setOpen} title="Navigation">
+      <Sheet
+        open={open}
+        onOpenChange={setOpen}
+        title="Navigation"
+        className="bg-gradient-to-b from-[#102B63] to-[#071D49] text-white"
+      >
         {brand}
-        <SidebarNav items={ITEMS} onNavigate={() => setOpen(false)} />
+        <SidebarNav items={ITEMS} dark onNavigate={() => setOpen(false)} />
       </Sheet>
       <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-white/95 px-4 backdrop-blur">
         <button type="button" className="rounded-md p-2 lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu className="size-5" /></button>
